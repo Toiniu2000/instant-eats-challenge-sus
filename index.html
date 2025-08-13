@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Instant Eats Challenge — Chauss'Feuil' Chocolat (Fusion Brisée+Feuilletée)</title>
+<style>
+  :root{
+    --bg:#FFEEE9;
+    --accent:#34C88A;
+    --card:#FFF3F1;
+    --text:#2D1C1C;
+    --muted:#888;
+    --highlight:#FFE0D6;
+  }
+  html,body{height:100%;}
+  body{
+    margin:0;
+    font-family: 'Arial Rounded MT Bold','Helvetica Neue',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    padding:6vh 6vw;
+    line-height:1.8;
+  }
+
+  /* Signup banner */
+  .signup-banner {
+    max-width:980px;
+    margin:0 auto 4vh;
+    background:var(--highlight);
+    border-left:10px solid var(--accent);
+    border-radius:24px;
+    padding:2.2rem;
+    display:flex;
+    gap:1.6rem;
+    align-items:center;
+    justify-content:space-between;
+    box-shadow:0 8px 30px rgba(0,0,0,0.04);
+  }
+  .signup-left { flex:1 1 60%; }
+  .signup-left h1{
+    margin:0 0 .2rem;
+    color:var(--accent);
+    font-size:1.45rem;
+  }
+  .signup-left p { margin:0; color:#4a3a3a; font-size:0.97rem; }
+  .signup-right { flex:0 0 360px; display:flex; flex-direction:column; gap:.6rem; align-items:flex-end; }
+  .signup-right input[type="email"]{
+    width:100%; padding:.8rem 1rem; border-radius:12px; border:1px solid rgba(0,0,0,0.08); font-size:1rem;
+  }
+  .signup-right button{
+    width:100%; background:var(--accent); color:#fff; border:none; padding:.8rem 1rem; border-radius:12px; font-weight:700; cursor:pointer;
+    box-shadow:0 10px 28px rgba(52,200,138,0.12);
+  }
+  .signup-note{ font-size:0.92rem; color:var(--muted); margin-top:.4rem; text-align:right; }
+
+  /* card design (recipe) */
+  .card{ max-width:980px; margin:0 auto; background:var(--card); border-radius:40px; padding:6vh 5vw; box-shadow:0 12px 48px rgba(0,0,0,0.06); }
+  .title{ font-size:2.9rem; color:var(--accent); font-weight:700; text-shadow:0 0 12px #b4f5dd; margin-bottom:3vh; }
+  .platforms{ font-size:1.02rem; color:var(--accent); margin-bottom:4vh; }
+  .platforms a{ color:var(--accent); text-decoration:none; margin-right:.6rem; }
+
+  .section, .step { margin-bottom:4.5vh; font-size:1.12rem; }
+  .stats { margin-bottom:2vh; color:#4b3a3a; font-weight:600; }
+  ul.ingredients { margin:1.2vh 0 3vh 2.2vw; font-size:1.05rem; color:#3B2C2C; }
+  ul.ingredients li{ margin-bottom:.7rem; }
+
+  .highlight{ background:var(--highlight); border-left:8px solid var(--accent); padding:2vh 2.4vw; border-radius:26px; margin-bottom:1.2rem; font-size:1.03rem; }
+
+  .small { font-size:0.92rem; color:var(--muted); }
+
+  .presentation { margin-top:2.4rem; text-align:center; font-weight:700; color:#374042; }
+
+  .thanks { max-width:980px; margin:1.6rem auto 0; display:none; background:#F8FFF7; border:1px solid rgba(52,200,138,0.12); color:#214430; padding:1rem 1.2rem; border-radius:12px; text-align:center; }
+
+  footer.small { max-width:980px; margin:2.6rem auto 0; text-align:center; color:var(--muted); font-size:0.9rem; }
+
+  /* compact accessible form for smaller screens */
+  @media (max-width:860px){
+    .signup-banner{flex-direction:column;align-items:flex-start;}
+    .signup-right{width:100%;}
+    .signup-right input[type="email"]{width:100%;}
+  }
+
+  /* subtle improvements for the Getform form (inside card) */
+  .getform {
+    background: #FFF; padding: 3vh 3vw; border-radius: 18px; box-shadow:0 6px 20px rgba(0,0,0,0.04); margin-bottom: 5vh;
+  }
+  .getform input[type="email"]{ width:100%; padding:.9rem 1rem; border-radius:10px; border:1px solid #ddd; font-size:1rem; margin-bottom:1rem; }
+  .getform button{ background:var(--accent); color:#fff; padding:.9rem 1.2rem; border-radius:12px; border:none; font-weight:700; cursor:pointer; }
+
+</style>
+</head>
+<body>
+
+  <!-- SIGNUP BANNER -->
+  <div class="signup-banner" role="region" aria-label="Inscription Instant Eats Challenge">
+    <div class="signup-left">
+      <h1>Inscris-toi — #InstantEatsChallenge</h1>
+      <p>
+        Date de clôture : <strong>17/08/2025</strong> — Récompense : <strong>une IA culinaire personnelle</strong>
+        + l'option exclusive « 2 ingrédients → plat luxe » — génère des idées et instructions instantanées.
+      </p>
+    </div>
+
+    <div class="signup-right">
+      <!-- This top form does a JS AJAX POST to Getform; if JS blocked, it falls back to normal submit -->
+      <form id="topSignup" class="getform" action="https://getform.io/f/aqoengga" method="POST" novalidate>
+        <input id="topEmail" name="email" type="email" placeholder="ton.email@exemple.com" required aria-label="Email pour inscription">
+        <button type="submit">S'inscrire maintenant</button>
+      </form>
+      <div class="signup-note">Inscription rapide — poste ta création avec <strong>#InstantEatsChallenge</strong>.</div>
+    </div>
+  </div>
+
+  <!-- RECIPE CARD -->
+  <main class="card" role="main" aria-label="Recette Chauss'Feuil' Chocolat">
+    <div class="title">Chauss'Feuil' Chocolat — Fusion Brisée × Feuilletée (dessert)</div>
+
+    <div class="platforms">
+      Disponible sur
+      <a href="https://www.tiktok.com/@instant.eats7" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.instagram.com/instant_eats_" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/instant.eats" target="_blank" rel="noopener">Facebook</a>
+    </div>
+
+    <div class="section stats">
+      <b>Temps total :</b> 30–35 min &nbsp; | &nbsp;
+      <b>Prépa active :</b> ~18 min &nbsp; | &nbsp;
+      <b>Style :</b> Viennoiserie-dessert fusion (léger & tendance) &nbsp; | &nbsp;
+      <b>Difficulté :</b> Moyenne
+    </div>
+
+    <div class="section">
+      <b>Ingrédients (pour 6 pièces)</b>
+      <ul class="ingredients">
+        <li>1 rouleau de pâte brisée (prête)</li>
+        <li>1 rouleau de pâte feuilletée (prête)</li>
+        <li>200 g de ricotta (ou fromage blanc épais)</li>
+        <li>80 g de chocolat noir (ou pépites)</li>
+        <li>2 c. à soupe de sucre fin (ou miel clair)</li>
+        <li>Zeste d’un citron (optionnel)</li>
+        <li>1 jaune d’œuf + 1 c. à soupe de lait (dorure)</li>
+        <li>Fruits rouges ou compote pour le cœur (optionnel)</li>
+        <li>Sucre glace pour finition (optionnel)</li>
+      </ul>
+
+      <div class="highlight">
+        💡 Rappel pro : travaille les pâtes bien froides (sorties 3–5 minutes avant), ça garantit le feuilleté et une belle tenue.
+      </div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="step">
+      <b>Étape 1 — Ganache légère ricotta-chocolat (7–8 min)</b><br/>
+      Hache le chocolat finement. Dans un bol, mélange la ricotta avec le sucre et le zeste (si utilisé). Mets 60 g de chocolat et 2 c. à soupe d’eau dans un bol, chauffe 20–30 s au micro-ondes (ou bain-marie) puis mélange jusqu’à obtenir une texture lisse. Incorpore le chocolat fondu à la ricotta et fouette doucement : tu dois obtenir une crème onctueuse mais légère.  
+      Si tu veux un cœur coulant, réserve 20 g de chocolat en petits morceaux à insérer au montage.
+      <div class="highlight">
+        ⚡ Fun-fact doublé : ricotta + chocolat = volume sans lourdeur. Astuce : si la ricotta paraît granuleuse, passe-la 5 s au mixeur pour satinage sans trop d’air.
+      </div>
+      <div style="margin-top:.6rem;color:#4b3a3a;">
+        <strong>Conseils pratiques (x2)</strong> — 1) Ajuste le sucre après avoir mélangé : le chocolat change la perception sucrée. 2) Pour un parfum sophistiqué, une pointe de café instant (¼ c. à café) relève le chocolat.
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step">
+      <b>Étape 2 — Les fonds en pâte brisée (3–4 min)</b><br/>
+      Sur un plan légèrement fariné, étale la brisée si besoin. Découpe 6 cercles d’environ 8–9 cm (bol renversé ou emporte-pièce). Pose chaque disque sur une plaque recouverte de papier cuisson. Pique légèrement la surface à la fourchette en périphérie (évite les bulles), mais laisse le centre intact pour la tenue.
+      <div class="highlight">
+        💡 Astuce pro : si la brisée colle, place les disques 2 minutes au frigo — elle reprendra de la tenue et la coupe restera nette.
+      </div>
+      <div style="margin-top:.6rem;color:#4b3a3a;">
+        <strong>Technique visuelle</strong> — un bord propre améliore l’esthétique ; une coupe nette = photo plus professionnelle.
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step">
+      <b>Étape 3 — Capuchons feuilletés (3–4 min)</b><br/>
+      Déroule la pâte feuilletée froide et découpe 6 cercles au même diamètre. Avec un petit emporte-pièce (ou le manche d’un bouchon), perce un trou central (6–8 mm) pour laisser s’échapper la vapeur : le résultat sera un bombé contrôlé et régulier.
+      <div class="highlight">
+        ⚡ Fun-fact : ce petit trou transforme un gonflement chaotique en un bombé esthétique. Garde la pâte froide, c’est la clé.
+      </div>
+      <div style="margin-top:.6rem;color:#4b3a3a;">
+        <strong>Conseils cuisson (x2)</strong> — 1) pour une dorure homogène, applique la dorure juste avant d’enfourner ; 2) si tu veux plus de volume, place la plaque dans un four déjà très chaud.
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step">
+      <b>Étape 4 — Montage (5 min, très détaillé)</b><br/>
+      Sur chaque disque de brisée, dépose 1 belle cuillère de crème ricotta-chocolat. Ajoute, si tu veux, une petite cuillère de compote ou quelques fruits rouges. Pose délicatement le capuchon feuilleté, presse légèrement le pourtour puis scelle à la fourchette pour un motif net et empêcher toute fuite.
+      <div c
+lass="highlight">
+        💡 Double-astuce montage : sceller proprement fait gagner du style et évite les fuites. Laisse un micro-espace entre la crème et le bord pour réduire les éclaboussures
+      </div>
+      <div style="margin-top:.6rem;color:#4b3a3a;">
+        <strong>Conseils visuels (x2)</strong> — 1) Utilise une fourchette fine pour un scellage élégant et régulier.  
+        2) Si tu veux un effet “gourmet”, badigeonne aussi légèrement le dessus du capuchon avec un sirop (eau + sucre) avant cuisson pour un brillant subtil.
+      </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="step">
+      <b>Étape 5 — Cuisson (12–14 min)</b><br/>
+      Préchauffe ton four à 200°C (chaleur tournante). Badigeonne le dessus des feuilletés avec le mélange jaune + lait. Enfourne en milieu de four jusqu’à ce que le feuilletage soit bien doré et que la brisée soit cuite (elle doit être légèrement croustillante en dessous).  
+      Laisse reposer 5 minutes avant de manipuler — la vapeur interne finira la cuisson douce de la crème.
+      <div class="highlight">
+        ⚡ Fun-fact : une pâte feuilletée se développe mieux dans un four chaud dès l’enfournement. Ne tarde pas après la dorure.
+      </div>
+      <div style="margin-top:.6rem;color:#4b3a3a;">
+        <strong>Conseils cuisson (x2)</strong> — 1) Pour éviter que le dessous ne détrempe, cuits sur une plaque perforée ou grille.  
+        2) Si tu veux un contraste texture, saupoudre un peu de sucre glace à la sortie seulement, pas avant cuisson.
+      </div>
+    </div>
+
+    <!-- STEP 6 -->
+    <div class="step">
+      <b>Étape 6 — Présentation & mise en valeur</b><br/>
+      Dispose les Chauss’Feuil’ sur une grande assiette claire ou une planche en bois. Ajoute un léger voile de sucre glace, quelques éclats de chocolat et des fruits rouges frais pour le contraste de couleurs.  
+      Pour ton post #InstantEatsChallenge, privilégie une photo en lumière naturelle (proche d’une fenêtre, rideau fin), avec un arrière-plan neutre ou pastel.
+      <div class="highlight">
+        💡 Astuce pro : plus la lumière est douce, plus la texture du feuilletage ressort sans ombre dure.
+      </div>
+      <div style="margin-top:.6rem;color:#4b3a3a;">
+        <strong>Conseils photo (x2)</strong> — 1) Place l’objet principal aux 2/3 de l’image pour plus de dynamisme.  
+        2) Montre une pièce coupée pour révéler le cœur chocolat-crémeux.
+      </div>
+    </div>
+
+    <!-- Motivation -->
+    <div class="presentation">
+      ✨ Laisse libre cours à ta créativité — joue sur les garnitures, fais une version chocolat-blanc, ou ajoute un coulis exotique !  
+      Ton imagination est ton meilleur ingrédient. Bonne chance pour le challenge !
+    </div>
+  </main>
+
+  <!-- Message de remerciement -->
+  <div id="thanksMsg" class="thanks">
+    🎉 Merci pour ton inscription ! Ton aventure culinaire commence — surveille ta boîte mail.
+  </div>
+
+  <footer class="small">
+    © 2025 Instant Eats — Tous droits réservés
+  </footer>
+
+<script>
+  // AJAX form submit + message de remerciement
+  document.getElementById("topSignup").addEventListener("submit", function(e){
+    e.preventDefault();
+    let form = e.target;
+    let email = document.getElementById("topEmail").value;
+    if(!email) return;
+    fetch(form.action, {
+      method: "POST",
+      body: new FormData(form),
+      headers: { "Accept": "application/json" }
+    }).then(function(response){
+      if(response.ok){
+        form.style.display = "none";
+        document.getElementById("thanksMsg").style.display = "block";
+      } else {
+        alert("Une erreur est survenue, merci de réessayer.");
+      }
+    }).catch(function(){
+      alert("Connexion impos
+sible. Réessaie plus tard.");
+    });
+  });
+</script>
+
+</body>
+</html>
+
